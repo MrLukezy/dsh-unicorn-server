@@ -1,0 +1,47 @@
+# dsh-unicorn-server bundle patch：把「独角兽本地服」工作台插进 dsh Web bundle。
+# config 里的值就是插件默认参数，按本机路径改这里，保存后重载插件生效。
+- insert:
+    - id: unicorn-server
+      name: dsh-unicorn-server
+      config:
+        enabled: true
+        # 关掉后只能看（状态 / 日志 / 读文件），编译、重启、停止、写文件全部拒绝
+        allowControl: true
+        # gameserver 仓库根目录
+        projectRoot: 'C:\Lukezy\ForkProject\gameserver'
+        # 服务实际运行目录（conf、lib、log 都在这里）
+        deployDir: 'C:\Lukezy\ForkProject\gameserver\trunk\deploy\game'
+        pomPath: 'C:\Lukezy\ForkProject\gameserver\trunk\pom.xml'
+        # 编译与启动用的 JDK（不要用系统 JAVA_HOME，本机装的是 11.0.28.6）
+        javaExe: 'C:\Program Files\Eclipse Adoptium\jdk-11.0.28.6-hotspot\bin\java.exe'
+        javaHome: 'C:\Program Files\Eclipse Adoptium\jdk-11.0.28.6-hotspot'
+        # maven 可执行文件
+        mvnCmd: 'C:\ProgramData\chocolatey\lib\maven\apache-maven-3.9.12\bin\mvn.cmd'
+        mainClass: com.elex.billion.icefire.game.GameMain
+        # 编译产物与部署产物同名，用于编译后校验 jar 是否真的换掉了
+        mainJarName: icefire-game-0.0.1-SNAPSHOT.jar
+        classPath: 'conf;lib/*'
+        jvmArgs:
+          - -Dfile.encoding=UTF-8
+          - -Ddoomsday-console=true
+        # 三个端口都监听了才算启动完成
+        ports:
+          - 20009
+          - 8001
+          - 1041
+        logDir: 'C:\Lukezy\ForkProject\gameserver\trunk\deploy\game\log'
+        logFile: gameserver.log
+        # 启动等端口就绪的上限（毫秒）
+        startTimeoutMs: 420000
+        # 编译上限（毫秒）
+        buildTimeoutMs: 900000
+        # 面板一次最多取多少行日志
+        maxLogLines: 3000
+        # 面板可编辑文件白名单（相对 projectRoot）
+        editableFiles:
+          - trunk/deploy/game/conf/game.properties
+          - trunk/deploy/game/serverInfo.txt
+          - trunk/deploy/game/conf/serverInfo.txt
+          - build.bat
+          - run.bat
+          - build_and_run.bat

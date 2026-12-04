@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Unicorn local server",
+    "description": "Manage the local Unicorn game server: a right-sidebar panel with process and port status, build, restart, build-and-restart, live log tailing with level and keyword filters, one-click copy of selected errors for the chat, and editing of the launcher script plus the deploy/game/conf files. Type @ in the composer to point the model at this server for status, logs, or a restart.",
+    "detail": "docs/DETAIL.md"
+  }
+}
